@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "include/config.h"
+#include "include/ocr.h"
+#include "include/barcode.h"
+#include "include/forecast.h"
+
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        fprintf(stderr, "Usage: %s <file>
+", argv[0]);
+        return 1;
+    }
+
+    Config config = load_config();
+    OCR ocr = load_ocr();
+    Barcode barcode = load_barcode();
+    Forecast forecast = load_forecast();
+
+    int result = process_file(argv[1], config, ocr, barcode, forecast);
+
+    if (result != 0) {
+        fprintf(stderr, "Error processing file: %s
+", argv[1]);
+        return 1;
+    }
+
+    return 0;
+}
